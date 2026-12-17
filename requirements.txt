@@ -1,4 +1,6 @@
 numpy
 pandas
-typer
-matplotlib
+
+# web app:
+flask
+gunicorn
