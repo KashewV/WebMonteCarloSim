@@ -4,3 +4,12 @@ pandas
 # web app:
 flask
 gunicorn
+python-dotenv
+
+# google login:
+Authlib
+requests
+
+# google sheets storage (newer gspread_models versions break on Python 3.13):
+gspread==6.0.2
+gspread_models==1.0.2

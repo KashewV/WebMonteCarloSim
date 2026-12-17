@@ -80,7 +80,7 @@ def parse_form(form):
 
     Returns (inputs, errors). An input that is missing uses its default value.
     """
-    submitted = {**default_values(), **form.to_dict()}
+    submitted = {**default_values(), **form}
     inputs, errors = {}, []
 
     for field in ALL_INPUTS:

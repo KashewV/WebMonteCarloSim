@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}Saved simulations | FX Monte Carlo Simulator{% endblock %}
+
+{% block content %}
+<h1 class="h2">Saved simulations</h1>
+
+{% if simulations %}
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Saved</th>
+        <th scope="col" class="text-end">Median outcome</th>
+        <th scope="col" class="text-end">95% VaR</th>
+        <td></td>
+      </tr>
+    </thead>
+    <tbody>
+      {% for simulation in simulations %}
+      <tr>
+        <th scope="row"><a class="link-body-emphasis" href="{{ simulation.url }}">{{ simulation.name }}</a></th>
+        <td class="text-nowrap">{{ simulation.saved_on }}</td>
+        <td class="text-end metric-value">{{ simulation.median }}</td>
+        <td class="text-end metric-value">{{ simulation.var95 }}</td>
+        <td class="text-end">
+          <form action="/simulations/{{ simulation.id }}/delete" method="post">
+            <button class="btn btn-sm btn-outline-light" type="submit" aria-label="Delete {{ simulation.name }}">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-secondary-emphasis">Nothing saved yet. Run a simulation, then save it from the results page.</p>
+{% endif %}
+
+<a class="btn btn-primary mt-3" href="/">New simulation</a>
+{% endblock %}

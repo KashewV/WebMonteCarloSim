@@ -1,5 +1,7 @@
 # this is the "web_app/routes/simulation_routes.py" file...
 
+from urllib.parse import urlencode
+
 from flask import Blueprint, render_template, request
 
 from app.fx_model import run_simulation
@@ -7,6 +9,13 @@ from web_app.form_inputs import ALL_INPUTS, SECTIONS, build_params, parse_form
 from web_app.results import build_histogram, build_metrics
 
 simulation_routes = Blueprint("simulation_routes", __name__)
+
+
+def run_from_inputs(inputs):
+    """Run the model. Returns the summary as a dictionary, and the simulated USD amounts."""
+    fx, cashflows, hedge = build_params(inputs)
+    summary, samples = run_simulation(fx, cashflows, hedge, sims=inputs["sims"])
+    return dict(zip(summary["metric"], summary["value"])), samples["usd"]
 
 
 @simulation_routes.route("/simulate")
@@ -20,15 +29,13 @@ def simulate():
     if errors:
         return render_template("form.html", sections=SECTIONS, values=request.args, errors=errors), 400
 
-    fx, cashflows, hedge = build_params(inputs)
-    summary, samples = run_simulation(fx, cashflows, hedge, sims=inputs["sims"])
-    summary = dict(zip(summary["metric"], summary["value"]))
+    summary, samples = run_from_inputs(inputs)
+    query = urlencode({field.name: request.args[field.name] for field in ALL_INPUTS if field.name in request.args})
 
     return render_template(
         "results.html",
         inputs=inputs,
         metrics=build_metrics(summary),
-        histogram=build_histogram(samples["usd"], summary["base_usd"]),
-        base_usd=summary["base_usd"],
-        form_values={f.name: request.args[f.name] for f in ALL_INPUTS if f.name in request.args},
+        histogram=build_histogram(samples, summary["base_usd"]),
+        query=query,
     )
