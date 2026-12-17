@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block title %}Results | FX Monte Carlo Simulator{% endblock %}
+
+{% block content %}
+<h1 class="h2">Simulation results</h1>
+<p class="text-secondary-emphasis">
+  {{ "{:,}".format(inputs.sims) }} simulations over {{ inputs.months }} months,
+  with {{ "{:.0%}".format(inputs.hedge_eur) }} of euros and {{ "{:.0%}".format(inputs.hedge_inr) }} of rupees hedged.
+</p>
+
+<table class="table align-middle">
+  <tbody>
+    {% for label, value, explanation in metrics %}
+    <tr>
+      <th scope="row">{{ label }}<div class="form-text fw-normal mt-0">{{ explanation }}</div></th>
+      <td class="text-end fs-5 metric-value">{{ value }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="h4 mt-5">Range of outcomes</h2>
+{% if histogram %}
+<p class="text-secondary-emphasis">
+  <span class="swatch loss"></span> Below today's value
+  <span class="swatch gain ms-3"></span> Above today's value
+</p>
+<div class="histogram" role="img" aria-label="Histogram of simulated US dollar revenue, from {{ histogram[0].start }} to {{ histogram[-1].end }}">
+  {% for bar in histogram %}
+  <div class="bar {{ 'loss' if bar.is_loss else 'gain' }}" style="height: {{ bar.height }}%"
+       title="{{ bar.start }} to {{ bar.end }}: {{ bar.count }} simulations"></div>
+  {% endfor %}
+</div>
+<div class="d-flex justify-content-between form-text">
+  <span>{{ histogram[0].start }}</span>
+  <span>Revenue in US dollars</span>
+  <span>{{ histogram[-1].end }}</span>
+</div>
+{% else %}
+<p>Every simulation gave the same result, because these inputs leave nothing uncertain.</p>
+{% endif %}
+
+<a class="btn btn-primary mt-4" href="{{ url_for('home_routes.index', **form_values) }}">Change inputs</a>
+{% endblock %}

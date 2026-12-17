@@ -1,0 +1,53 @@
+:root {
+  --loss: #e5372c;
+  --gain: #8a8f98;
+}
+
+.btn-primary {
+  --bs-btn-bg: #cf1a10;
+  --bs-btn-border-color: #cf1a10;
+  --bs-btn-hover-bg: #b0150c;
+  --bs-btn-hover-border-color: #b0150c;
+  --bs-btn-active-bg: #98120a;
+  --bs-btn-active-border-color: #98120a;
+}
+
+.intro,
+.prose {
+  max-width: 42rem;
+}
+
+.formula {
+  font-family: Cambria, Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.metric-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.histogram {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 260px;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.bar {
+  flex: 1;
+}
+
+.loss {
+  background: var(--loss);
+}
+
+.gain {
+  background: var(--gain);
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+}
