@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}How it works | FX Monte Carlo Simulator{% endblock %}
+
+{% block content %}
+<div class="prose">
+  <h1 class="h2">How it works</h1>
+  <p>
+    If you earn money in euros or rupees but report in US dollars, your results depend on
+    exchange rates you can't predict. This app simulates thousands of possible futures for those
+    rates and shows how much your revenue would be worth in each one.
+  </p>
+
+  <h2 class="h4 mt-4">The exchange rate model</h2>
+  <p>Each rate follows geometric Brownian motion, a standard model for prices that move randomly:</p>
+  <p class="formula">S(t) = S(0) &middot; exp( (&mu; &minus; &frac12;&sigma;&sup2;) t + &sigma; B(t) )</p>
+  <ul>
+    <li><strong>S(0)</strong> is today's exchange rate</li>
+    <li><strong>&mu;</strong> (drift) is the expected long-term direction</li>
+    <li><strong>&sigma;</strong> (volatility) is how much the rate moves around</li>
+    <li><strong>B(t)</strong> is Brownian motion, the random part</li>
+  </ul>
+  <p>Rates move one month at a time. The euro and rupee can be correlated, so they tend to rise and fall together.</p>
+
+  <h2 class="h4 mt-4">Hedging</h2>
+  <p>
+    A forward contract locks in an exchange rate now for money you'll receive later. The share you
+    hedge uses that fixed rate, and the rest uses the simulated one. Forward rates are calculated
+    from today's rate and the interest rates in each country.
+  </p>
+
+  <h2 class="h4 mt-4">Limits</h2>
+  <p>
+    The model assumes volatility stays constant, so it understates sudden shocks like a currency
+    crisis. It's a class project for learning, not financial advice.
+  </p>
+</div>
+{% endblock %}

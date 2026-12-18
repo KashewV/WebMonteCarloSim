@@ -1,0 +1,22 @@
+# secrets
+.env
+.streamlit/secrets.toml
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# virtual environments
+.venv/
+venv/
+
+# editor and OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# simulation output
+results.csv
+samples.csv
