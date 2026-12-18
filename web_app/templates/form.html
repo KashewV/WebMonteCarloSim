@@ -16,7 +16,35 @@
 </div>
 {% endif %}
 
+{% if market_date %}
+<div class="alert alert-success" role="status">
+  Exchange rates, volatility and correlation are filled in from European Central Bank data
+  up to {{ market_date }}. You can still change any of them.
+</div>
+{% endif %}
+
 <form action="/simulate" method="get">
+  {# pressing Enter uses a form's first submit button, so this keeps Enter as "Run simulation" #}
+  <button type="submit" class="d-none" tabindex="-1" aria-hidden="true"></button>
+
+  <div class="card mb-4">
+    <div class="card-body d-flex flex-wrap align-items-end gap-3">
+      <div class="me-auto">
+        <h2 class="h5 mb-1">Use real market data</h2>
+        <p class="mb-0 text-secondary-emphasis">Fills in today's rates, plus volatility and correlation from past months.</p>
+      </div>
+      <div>
+        <label class="form-label" for="years">Based on the last</label>
+        <select class="form-select" id="years" name="years">
+          {% for option in lookback_years %}
+          <option value="{{ option }}" {% if option == years %}selected{% endif %}>{{ option }} year{{ "s" if option > 1 }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button class="btn btn-outline-light" type="submit" formaction="/" formnovalidate name="market" value="1">Fill in market data</button>
+    </div>
+  </div>
+
   <div class="row g-4">
     {% for title, inputs in sections %}
     <div class="col-md-6">

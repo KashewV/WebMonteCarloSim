@@ -1,6 +1,6 @@
 from __future__ import annotations
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Tuple, Literal, Optional
 import numpy as np
 import pandas as pd
@@ -58,8 +58,7 @@ def simulate_fx_paths(params: FXParams, months: int, sims: int, seed: Optional[i
     Returns (eur_hist, inr_hist) arrays of shape (sims, months).
     GBM with correlation via Cholesky.
     """
-    if seed is not None:
-        np.random.seed(seed)
+    rng = np.random.default_rng(seed)
     dt = 1.0/12.0
     L = _cholesky_2x2(params.rho)
 
@@ -75,7 +74,7 @@ def simulate_fx_paths(params: FXParams, months: int, sims: int, seed: Optional[i
     sig_inr = params.vol_inr * math.sqrt(dt)
 
     for m in range(months):
-        eps = np.random.normal(size=(sims, 2))
+        eps = rng.standard_normal((sims, 2))
         z = eps @ L.T  # correlated normals
 
         eur *= np.exp(drift_eur + sig_eur * z[:, 0])
@@ -145,6 +144,23 @@ def summarize(samples_usd: np.ndarray, base: float) -> pd.DataFrame:
         "metric": ["base_usd", "median", "p10", "p90", "var95_vs_base", "cvar95_vs_base", "prob_loss_vs_base"],
         "value": [base, med, p10, p90, var95, cvar95, prob_loss],
     })
+
+def hedge_sweep(fx: FXParams, cf: CashflowParams, hedge: HedgeParams, sims: int = 5000, seed: int | None = 42, ratios=(0.0, 0.25, 0.5, 0.75, 1.0)):
+    """Find the 95% VaR at several hedge ratios, hedging both currencies by the same share.
+
+    Every ratio uses the same simulated paths, so only the hedging differs.
+    Returns a list of (ratio, VaR) pairs.
+    """
+    eur_hist, inr_hist = simulate_fx_paths(fx, months=cf.months, sims=sims, seed=seed)
+    F_eur, F_inr = forward_curves(fx, hedge, cf.months)
+    base = base_usd(fx.spot_eur, fx.spot_inr, cf)
+
+    results = []
+    for ratio in ratios:
+        both_hedged = replace(hedge, hedge_eur=ratio, hedge_inr=ratio)
+        usd = monthly_usd_revenue_with_forwards(eur_hist, inr_hist, cf, both_hedged, F_eur, F_inr)
+        results.append((ratio, base - float(np.quantile(usd, 0.05))))
+    return results
 
 def run_simulation(fx: FXParams, cf: CashflowParams, hedge: HedgeParams, sims: int = 5000, seed: int | None = 42):
     eur_hist, inr_hist = simulate_fx_paths(fx, months=cf.months, sims=sims, seed=seed)

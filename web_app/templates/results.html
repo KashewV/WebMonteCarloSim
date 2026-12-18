@@ -41,6 +41,23 @@
 <p>Every simulation gave the same result, because these inputs leave nothing uncertain.</p>
 {% endif %}
 
+<h2 class="h4 mt-5">How much would hedging help?</h2>
+<p class="text-secondary-emphasis">95% VaR if you hedged the same share of both currencies.</p>
+<table class="table align-middle hedge-table">
+  <thead>
+    <tr><th scope="col">Hedged</th><td></td><th scope="col" class="text-end">95% VaR</th></tr>
+  </thead>
+  <tbody>
+    {% for row in hedge_rows %}
+    <tr>
+      <th scope="row">{{ row.share }}</th>
+      <td class="w-100"><div class="hedge-bar loss" style="width: {{ row.width }}%"></div></td>
+      <td class="text-end text-nowrap metric-value">{{ row.var95 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
 <div class="d-flex flex-wrap align-items-end gap-3 mt-4">
   <a class="btn btn-primary" href="/?{{ query }}">Change inputs</a>
   {% if session.current_user %}
