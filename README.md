@@ -4,7 +4,7 @@ A web app that shows US companies how much their euro and rupee revenue could be
 
 **Live app:** (https://webmontecarlosim.onrender.com/)
 
-Any MCN or multi-national company that earns euros or Indian rupees can't know how many dollars that revenue will bring in, because exchange rates keep moving. Instead of one number at today's rate, this app uses the monte carlo simualation technique to simulate possible futures and shows the full range. 
+Any MNC or multi-national company that earns euros or Indian rupees can't know how many dollars that revenue will bring in, because exchange rates keep moving. Instead of one number at today's rate, this app uses the monte carlo simualation technique to simulate possible futures and shows the full range. 
 
 ## Features
 
