@@ -22,6 +22,13 @@
   </ul>
   <p>Rates move one month at a time. The euro and rupee can be correlated, so they tend to rise and fall together.</p>
 
+  <h2 class="h4 mt-4">Where the market data comes from</h2>
+  <p>
+    "Fill in market data" uses daily European Central Bank rates from the
+    <a href="https://frankfurter.dev">Frankfurter API</a>. Volatility and correlation are measured
+    from month-to-month changes over the period you choose. Interest rates aren't included, so enter those yourself.
+  </p>
+
   <h2 class="h4 mt-4">Hedging</h2>
   <p>
     A forward contract locks in an exchange rate now for money you'll receive later. The share you
@@ -32,7 +39,7 @@
   <h2 class="h4 mt-4">Limits</h2>
   <p>
     The model assumes volatility stays constant, so it understates sudden shocks like a currency
-    crisis. It's a class project for learning, not financial advice.
+    crisis. Past volatility can also miss future changes. It's a class project for learning, not financial advice.
   </p>
 </div>
 {% endblock %}

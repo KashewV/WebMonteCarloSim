@@ -32,6 +32,19 @@ def build_metrics(summary):
     ]
 
 
+def build_hedge_rows(sweep):
+    """Returns rows for the hedging chart. Bars are sized relative to the largest VaR."""
+    largest = max(var for _, var in sweep)
+    return [
+        {
+            "share": f"{ratio:.0%}",
+            "var95": format_shortfall(var),
+            "width": max(0, 100 * var / largest) if largest > 0 else 0,
+        }
+        for ratio, var in sweep
+    ]
+
+
 def build_histogram(samples, base_usd, bins=40):
     """Returns bars for the chart, or None if every simulation had the same result."""
     if samples.max() - samples.min() < 1:  # fully hedged: less than $1 of variation

@@ -63,6 +63,10 @@ SECTIONS = [
 ALL_INPUTS = [field for _, section_inputs in SECTIONS for field in section_inputs]
 
 
+LOOKBACK_YEARS = [1, 3, 5]
+DEFAULT_LOOKBACK = 5
+
+
 def default_values():
     """Form defaults, read from the model's own defaults so they can't drift apart."""
     model_defaults = {**vars(FXParams()), **vars(CashflowParams()), **vars(HedgeParams())}
@@ -72,6 +76,17 @@ def default_values():
         if getattr(field, "percent", False):
             value = value * 100
         values[field.name] = f"{value:.10g}" if isinstance(value, float) else str(value)
+    return values
+
+
+def market_values(market_inputs):
+    """Round calibrated inputs and convert them to the text the form shows."""
+    values = {}
+    for field in ALL_INPUTS:
+        if field.name in market_inputs:
+            value = float(market_inputs[field.name]) * (100 if field.percent else 1)
+            value = min(max(value, field.min), field.max)
+            values[field.name] = f"{value:.5g}" if field.name.startswith("spot_") else f"{value:.2f}"
     return values
 
 

@@ -4,9 +4,10 @@ from urllib.parse import urlencode
 
 from flask import Blueprint, render_template, request
 
-from app.fx_model import run_simulation
-from web_app.form_inputs import ALL_INPUTS, SECTIONS, build_params, parse_form
-from web_app.results import build_histogram, build_metrics
+from app.fx_model import hedge_sweep, run_simulation
+from web_app.form_inputs import ALL_INPUTS, build_params, parse_form
+from web_app.results import build_hedge_rows, build_histogram, build_metrics
+from web_app.routes.home_routes import render_form
 
 simulation_routes = Blueprint("simulation_routes", __name__)
 
@@ -27,9 +28,10 @@ def simulate():
     """
     inputs, errors = parse_form(request.args)
     if errors:
-        return render_template("form.html", sections=SECTIONS, values=request.args, errors=errors), 400
+        return render_form(request.args, errors=errors), 400
 
     summary, samples = run_from_inputs(inputs)
+    sweep = hedge_sweep(*build_params(inputs), sims=inputs["sims"])
     query = urlencode({field.name: request.args[field.name] for field in ALL_INPUTS if field.name in request.args})
 
     return render_template(
@@ -37,5 +39,6 @@ def simulate():
         inputs=inputs,
         metrics=build_metrics(summary),
         histogram=build_histogram(samples, summary["base_usd"]),
+        hedge_rows=build_hedge_rows(sweep),
         query=query,
     )
