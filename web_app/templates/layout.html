@@ -11,10 +11,23 @@
   <nav class="navbar border-bottom">
     <div class="container">
       <a class="navbar-brand fw-semibold" href="/">FX Monte Carlo Simulator</a>
-      <a class="nav-link" href="/about">How it works</a>
+      <div class="d-flex flex-wrap align-items-center column-gap-4">
+        <a class="nav-link" href="/about">How it works</a>
+        {% if session.current_user %}
+        <a class="nav-link" href="/simulations">Saved simulations</a>
+        <form action="/logout" method="post">
+          <button class="nav-link" type="submit" title="Logged in as {{ session.current_user.email }}">Log out</button>
+        </form>
+        {% elif config.ACCOUNTS_ENABLED %}
+        <a class="nav-link" href="/login">Log in with Google</a>
+        {% endif %}
+      </div>
     </div>
   </nav>
   <main class="container py-4">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+    {% endfor %}
     {% block content %}{% endblock %}
   </main>
 </body>

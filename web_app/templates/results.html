@@ -41,5 +41,19 @@
 <p>Every simulation gave the same result, because these inputs leave nothing uncertain.</p>
 {% endif %}
 
-<a class="btn btn-primary mt-4" href="{{ url_for('home_routes.index', **form_values) }}">Change inputs</a>
+<div class="d-flex flex-wrap align-items-end gap-3 mt-4">
+  <a class="btn btn-primary" href="/?{{ query }}">Change inputs</a>
+  {% if session.current_user %}
+  <form class="d-flex align-items-end gap-2" action="/simulations" method="post">
+    <input type="hidden" name="inputs" value="{{ query }}">
+    <div>
+      <label class="form-label" for="name">Name this simulation</label>
+      <input class="form-control" type="text" id="name" name="name" maxlength="80" required>
+    </div>
+    <button class="btn btn-outline-light" type="submit">Save</button>
+  </form>
+  {% elif config.ACCOUNTS_ENABLED %}
+  <a class="btn btn-outline-light" href="{{ url_for('auth_routes.login', next='/simulate?' + query) }}">Log in with Google to save</a>
+  {% endif %}
+</div>
 {% endblock %}
