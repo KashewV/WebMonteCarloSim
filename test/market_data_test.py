@@ -1,5 +1,7 @@
 # this is the "test/market_data_test.py" file...
 
+#Code Adapted from: "https://claude.ai/share/eb7fc835-9ea8-4213-aae2-7b904c36e5e4" To help with the integration.
+
 import math
 from datetime import date
 
